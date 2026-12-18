@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: orbit-marketing-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run install:all && npm run build
+    startCommand: node server/src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: DEMO_MODE
+        value: "true"
+      - key: SEED_ON_REGISTER
+        value: "true"
+      - key: APP_URL
+        sync: false
+      - key: INTEGRATION_ENCRYPTION_KEY
+        generateValue: true
+      - key: ALLOW_CONNECTOR_SANDBOX
+        value: "true"
+      - key: SCHEDULER_ENABLED
+        value: "true"
+      - key: LOG_FORMAT
+        value: json
+      # Optional SMTP for real email delivery (console transport when omitted)
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SLACK_WEBHOOK_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false

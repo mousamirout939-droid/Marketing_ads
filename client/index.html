@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17122e" />
+    <meta
+      name="description"
+      content="Orbit is a digital marketing campaign management dashboard for campaigns, budgets, leads, audiences, analytics and team collaboration."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Orbit — Marketing campaign control room</title>
+
+    <!--
+      Boot guard. Runs before the app bundle (which Vite appends as the last
+      <script type="module"> in <head>). If that bundle never mounts, this turns
+      the loading screen into a readable error instead of a blank page, and it
+      reports the HTTP status of the blocked file so hosting problems are
+      obvious at a glance.
+    -->
+    <script>
+      (function () {
+        var started = Date.now();
+        var reported = false;
+
+        function card(title, detail, code) {
+          if (reported) return;
+          var root = document.getElementById('root');
+          if (!root || root.getAttribute('data-mounted') === '1') return;
+          reported = true;
+          root.innerHTML =
+            '<div style="min-height:100vh;display:grid;place-items:center;background:#f7f5fc;padding:24px;font-family:\'Instrument Sans\',system-ui,sans-serif;color:#17122e">' +
+            '<div style="max-width:440px;width:100%;text-align:center;background:#fff;border:1px solid #e7e1f7;border-radius:18px;padding:28px 24px;box-shadow:0 18px 40px -28px rgba(23,18,46,.35)">' +
+            '<div style="width:40px;height:40px;margin:0 auto 14px;border-radius:12px;background:#efeaff;display:grid;place-items:center;color:#6d4aff;font-weight:700">O</div>' +
+            '<h1 style="font-size:19px;margin:0 0 8px;letter-spacing:-.01em">' + title + '</h1>' +
+            '<p style="color:#5a4d82;font-size:14px;line-height:1.5;margin:0 0 14px">' + detail + '</p>' +
+            (code
+              ? '<pre style="text-align:left;margin:0 0 16px;padding:10px 12px;background:#f7f5fc;border-radius:10px;font-size:12px;color:#4a3f6b;white-space:pre-wrap;word-break:break-word">' + code + '</pre>'
+              : '') +
+            '<button type="button" onclick="location.reload()" style="display:inline-block;border:0;cursor:pointer;background:#6d4aff;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;font-family:inherit">Reload Orbit</button>' +
+            '<p style="color:#8b7fae;font-size:12px;margin:14px 0 0">Demo login: demo@orbit.io / Demo1234!</p>' +
+            '</div></div>';
+        }
+
+        window.__orbitBootCard = card;
+
+        // Resource-level failures (blocked or missing script/style) land here.
+        window.addEventListener(
+          'error',
+          function (event) {
+            var target = event.target;
+            if (target && target.tagName === 'SCRIPT') {
+              var src = target.src || '(inline module)';
+              card(
+                'Orbit could not start',
+                'The app bundle did not load, so the page has nothing to render. This is usually a hosting or proxy problem, not a browser cookie issue.',
+                'file: ' + src.replace(location.origin, '') + '\nstatus: checking…'
+              );
+              // Ask the server for the real status code so the message is exact.
+              fetch(src, { cache: 'no-store' })
+                .then(function (res) {
+                  var pre = document.querySelector('#root pre');
+                  if (pre) pre.textContent = 'file: ' + src.replace(location.origin, '') + '\nstatus: HTTP ' + res.status;
+                  if (res.status === 401 || res.status === 403) {
+                    card('Preview access blocked', 'The app file was refused by the hosting layer (HTTP ' + res.status + '). Opening the site from the project preview panel again re-establishes the session.', 'file: ' + src.replace(location.origin, '') + '\nstatus: HTTP ' + res.status);
+                  }
+                })
+                .catch(function () {
+                  var pre = document.querySelector('#root pre');
+                  if (pre) pre.textContent = 'file: ' + src.replace(location.origin, '') + '\nstatus: request failed (blocked, truncated or offline)';
+                });
+              return;
+            }
+            if (event.message && !event.target) {
+              card('Orbit hit a script error', 'Reload to try again. If it repeats, the details below help pinpoint it.', String(event.message).slice(0, 300));
+            }
+          },
+          true
+        );
+
+        // Slow or silently blocked bundle: speak up instead of spinning forever.
+        window.setTimeout(function () {
+          if (reported) return;
+          var root = document.getElementById('root');
+          if (!root || root.getAttribute('data-mounted') === '1') return;
+          card(
+            'Orbit is taking too long to start',
+            'The page loaded but the app has not finished mounting after ' +
+              Math.round((Date.now() - started) / 1000) +
+              ' seconds. Reload once, then check the console if it persists.',
+            'scripts seen: ' + document.scripts.length
+          );
+        }, 6000);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div style="min-height:100vh;display:grid;place-items:center;background:#f7f5fc;font-family:'Instrument Sans',system-ui,sans-serif;color:#5a4d82">
+        <div style="text-align:center">
+          <div style="width:34px;height:34px;margin:0 auto 12px;border-radius:50%;border:3px solid #d9cfff;border-top-color:#6d4aff;animation:orbit-spin .8s linear infinite"></div>
+          <p style="font-size:14px;margin:0">Loading Orbit…</p>
+          <noscript><p style="margin-top:8px">This dashboard needs JavaScript enabled.</p></noscript>
+        </div>
+      </div>
+      <style>@keyframes orbit-spin{to{transform:rotate(360deg)}}</style>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

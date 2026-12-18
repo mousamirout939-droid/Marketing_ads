@@ -1,0 +1,25 @@
+{
+  "name": "orbit-marketing-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Orbit — full-stack digital marketing campaign management dashboard (MERN)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "db": "bash scripts/ensure-mongo.sh",
+    "seed": "npm run db && npm run seed --prefix server",
+    "dev": "npm run db && concurrently -n api,web -c magenta,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "bash scripts/start.sh",
+    "test": "bash scripts/test.sh",
+    "check": "node --check server/src/server.js && npm run build",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

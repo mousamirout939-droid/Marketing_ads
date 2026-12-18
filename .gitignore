@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+client/dist/
+build/
+coverage/
+test-results/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local database / logs
+*.log
+data/
+mongo-data/
+
+# Tooling
+.DS_Store
+.idea/
+.vscode/
+*.local
+
+# Playwright artifacts (screenshots kept only under artifacts/)
+playwright-report/
